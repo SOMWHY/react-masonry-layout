@@ -1,35 +1,28 @@
 import styles from './styles.module.css'
 import clsx from 'clsx'
-import { ImageBox } from '../ImageBox' // 导入 ImageBox 组件
+
 
 export interface MasonryProps {
   columns?: number
   gutterInPx?: number
   showItemIndex?: boolean
-  imagesArray: { src?: string; name?: string }[]
   roundInPx?: number
   customContainerStyle?: React.CSSProperties
   customContainerClass?: string
-  customItemStyle?: React.CSSProperties
-  customItemClass?: string
-  customItemMaskStyle?: React.CSSProperties
-  customItemMaskClass?: string
-  imageFallbackSrc?: string
+ 
+  children?: React.ReactNode
+
 }
 
 export function Masonry({
   columns,
   gutterInPx = 3,
   showItemIndex = false,
-  imagesArray = [],
   roundInPx = 5,
   customContainerStyle,
   customContainerClass,
-  customItemStyle,
-  customItemClass,
-  customItemMaskStyle,
-  customItemMaskClass,
-  imageFallbackSrc = 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image',
+
+  children,
   ...props
 }: MasonryProps) {
   // 内联样式 - 使用 props 值
@@ -51,22 +44,7 @@ export function Masonry({
       className={containerClass}
       {...props}
     >
-      {imagesArray.map((image, index) => (
-        <ImageBox
-          key={index}
-          src={image.src}
-          alt={image.name || 'No name'}
-          fallbackSrc={imageFallbackSrc}
-          index={showItemIndex ? index + 1 : undefined}
-          roundInPx={roundInPx}
-          gutterInPx={gutterInPx}
-          customStyle={customItemStyle}
-          customClass={customItemClass}
-          customMaskStyle={customItemMaskStyle}
-          customMaskClass={customItemMaskClass}
-          onError={() => console.warn(`Failed to load image ${index + 1}`)}
-        />
-      ))}
+     {children}
     </div>
   )
 }

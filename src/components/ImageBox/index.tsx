@@ -89,7 +89,7 @@ export function ImageBox({
           style={maskStyle}
           className={maskClass}
         >
-          {index}
+          {index+1}
         </span>
       )}
     </div>

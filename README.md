@@ -1,73 +1,65 @@
-# React + TypeScript + Vite
+# React Masonry Layout
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A flexible and customizable masonry layout component for React. Perfect for creating Pinterest-style image galleries, card layouts, and more.
 
-Currently, two official plugins are available:
+![npm](https://img.shields.io/npm/v/react-masonry-layout)
+![license](https://img.shields.io/npm/l/react-masonry-layout)
+![downloads](https://img.shields.io/npm/dm/react-masonry-layout)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- 🎯 **Flexible Layout** - Depending on your images
+- 🖼️ **Image Optimized** - Built-in image loading and error handling
+- 🎨 **Fully Customizable** - Custom styles, classes, and CSS variables
+- 📱 **Responsive** - Automatically adapts to container size
+- ♿ **Accessible** - Proper ARIA labels and keyboard navigation
+- 🔧 **TypeScript** - Fully typed for better development experience
+- 🎪 **Zero Dependencies** - Lightweight and fast
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Usage
 
 ```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+const imagesArray=
+    [
+      { src: 'https://picsum.photos/450/400?image=175', name: 'Test Image' },
+      { src: 'https://picsum.photos/350/500?image=80', name: 'Test Image' },
+      { src: 'https://picsum.photos/250/300?image=185', name: 'Test Image' },
+    ]
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+
+```
+```js
+<Masonry
+  columns={3}//If you don't define columns, then it is up to the size of window by default
+  gutterInPx = {3}//Gap between columns
+  showItemIndex = {false}
+  roundInPx = {5}
+  customContainerStyle={{backgroundColor:'cyan'}}
+  customContainerClass={'masonry-container-class'}>
+
+  {imagesArray.map((image, index) => (
+    <ImageBox
+      key={index}
+      src={image.src}//Or whatever your properity name is
+      alt={image.name || 'No name'}//Or whatever your properity name is
+      index={index}//For item index display
+      roundInPx={3}
+      gutterInPx={5}//Margin bottom
+      customStyle={{backgroundColor:'cyan'}}
+      customClass={"item-class"}
+      customMaskStyle={{color:'blue'}}
+      customMaskClass={"item-mask-class"}
+      onError={() => console.warn(`Failed to load image ${index + 1}`)}
+    />
+  ))
+  }
+</Masonry>
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Installation
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install react-masonry-layout
 ```

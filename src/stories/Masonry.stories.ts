@@ -21,26 +21,13 @@ const meta: Meta<typeof Masonry> = {
       control: { type: 'number', min: 0, max: 20 },
       description: 'Border radius of items in pixels',
     },
-    imagesArray: {
-      control: 'object',
-      description: 'Array of images to display',
-    },
-    imageFallbackSrc: {
-      control: 'text',
-      description: 'Fallback image source when main image fails to load',
-    },
+  
     customContainerClass: {
       control: 'text',
       description: 'Custom CSS class for the container',
     },
-    customItemClass: {
-      control: 'text',
-      description: 'Custom CSS class for each item',
-    },
-    customItemMaskClass: {
-      control: 'text',
-      description: 'Custom CSS class for the item mask',
-    },
+    
+  
   },
 }
 
@@ -55,15 +42,7 @@ export const Default: Story = {
     gutterInPx: 3,
     showItemIndex: false,
     roundInPx: 5,
-    imagesArray: [
-      { src: 'https://picsum.photos/450/400?image=175', name: 'Test Image' },
-      { src: 'https://picsum.photos/350/500?image=80', name: 'Test Image' },
-      { src: 'https://picsum.photos/250/300?image=185', name: 'Test Image' },
-      { src: 'https://picsum.photos/350/100?image=275', name: 'Test Image' },
-      { src: 'https://picsum.photos/550/300?image=200', name: 'Test Image' },
-      { src: 'https://picsum.photos/150/200?image=215', name: 'Test Image' },
-      { src: 'https://picsum.photos/250/400?image=275', name: 'Test Image' },
-    ],
+   
   },
 }
 
@@ -83,15 +62,7 @@ export const WithIncompleteImages: Story = {
     gutterInPx: 3,
     showItemIndex: true,
     roundInPx: 5,
-    imagesArray: [
-      { src: 'https://picsum.photos/300/200?image=1', name: 'Complete image' },
-      { src: 'https://picsum.photos/250/300?image=2' }, // Missing name
-      { name: 'Missing source image' }, // Missing src
-      { src: 'https://invalid-url-that-will-fail.com/image.jpg', name: 'Invalid URL' },
-      {}, // Empty object
-      { src: 'https://picsum.photos/350/250?image=3', name: 'Another complete image' },
-    ],
-    imageFallbackSrc: 'https://via.placeholder.com/300x200/ff6b6b/ffffff?text=Image+Not+Found',
+   
   },
   name: 'With Incomplete Images',
 }
